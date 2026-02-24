@@ -1,0 +1,27 @@
+# This file specifies code owners for the project
+# GitHub uses this file to auto-request reviews
+
+# Default owner for everything
+* @your-github-username
+
+# Controllers
+/controllers/** @your-github-username
+
+# Models and database
+/models/** @your-github-username
+/seeders/** @your-github-username
+/config/** @your-github-username
+
+# Routes
+/routes/** @your-github-username
+
+# Tests
+/tests/** @your-github-username
+
+# CI/CD and configuration
+/.github/** @your-github-username
+Dockerfile @your-github-username
+docker-compose.yml @your-github-username
+.eslintrc.json @your-github-username
+.prettierrc @your-github-username
+package.json @your-github-username

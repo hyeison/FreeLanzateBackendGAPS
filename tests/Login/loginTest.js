@@ -1,14 +1,13 @@
 let chai = require('chai');
 let chaiHttp = require('chai-http');
 const expect = require('chai').expect;
+const app = require('../../app');
 
 chai.use(chaiHttp);
 
-const url = 'https://free-lanzate-back.herokuapp.com';
-
 describe('Should get login token: ', () => {
     it('shouldnt insert a post', (done) => {
-        chai.request(url)
+        chai.request(app)
             .post('/post/create')
             .send({
                 postTitle: "Titulo test null",

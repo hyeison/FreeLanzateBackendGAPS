@@ -1,0 +1,32 @@
+#!/bin/bash
+
+# Pre-commit hook for code quality checks
+# Copy this to .git/hooks/pre-commit and make it executable:
+# cp scripts/pre-commit.hook .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
+
+echo "🔍 Running pre-commit checks..."
+
+# Check if .env file exists
+if [ ! -f .env ]; then
+    echo "⚠️  Warning: .env file not found. Copy from .env.example"
+    echo "cp .env.example .env"
+fi
+
+# Run linter
+echo "📝 Running ESLint..."
+npm run lint
+if [ $? -ne 0 ]; then
+    echo "❌ ESLint failed. Fix with: npm run lint:fix"
+    exit 1
+fi
+
+# Run tests
+echo "🧪 Running tests..."
+npm test -- --reporter spec
+if [ $? -ne 0 ]; then
+    echo "❌ Tests failed"
+    exit 1
+fi
+
+echo "✅ All checks passed!"
+exit 0

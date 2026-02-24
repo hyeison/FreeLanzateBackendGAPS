@@ -1,14 +1,14 @@
 let chai = require('chai');
 let chaiHttp = require('chai-http');
 const expect = require('chai').expect;
-const User = require('../../models/user')
-chai.use(chaiHttp);
+const app = require('../../app');
+const User = require('../../models/user');
 
-const url = 'https://free-lanzate-back.herokuapp.com';
+chai.use(chaiHttp);
 
 describe('Should register a normal User: ', () => {
     it('should insert an user into the database', (done) => {
-        chai.request(url)
+        chai.request(app)
             .post('/register')
             .send({
                 username: "ihopeto",

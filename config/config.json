@@ -1,23 +1,27 @@
 {
   "development": {
-    "username": "b1c6d22cd32763",
-    "password": "b8e47480",
-    "database": "heroku_e2a56c4f3690ad7",
-    "host": "us-cdbr-east-05.cleardb.net",
+    "username": "root",
+    "password": "root",
+    "database": "freelanzate",
+    "host": "localhost",
+    "port": 3306,
     "dialect": "mysql"
   },
   "test": {
-    "username": "b1c6d22cd32763",
-    "password": "b8e47480",
-    "database": "heroku_e2a56c4f3690ad7",
-    "host": "us-cdbr-east-05.cleardb.net",
-    "dialect": "mysql"
+    "dialect": "sqlite",
+    "storage": ":memory:",
+    "logging": false
   },
   "production": {
-    "username": "b1c6d22cd32763",
-    "password": "b8e47480",
-    "database": "heroku_e2a56c4f3690ad7",
-    "host": "us-cdbr-east-05.cleardb.net",
-    "dialect": "mysql"
+    "username": "root",
+    "password": "root",
+    "database": "freelanzate",
+    "host": "localhost",
+    "port": 3306,
+    "dialect": "mysql",
+    "logging": false,
+    "dialectOptions": {
+      "ssl": "Amazon RDS"
+    }
   }
 }

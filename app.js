@@ -1,3 +1,5 @@
+require('dotenv').config();
+
 const express = require('express');
 const logger = require('morgan');
 const bodyParser = require('body-parser');
@@ -39,7 +41,14 @@ app.get('/', (req, res) => res.status(200).send({
 }));
 const port = parseInt(process.env.PORT, 10) || 8000;
 app.set('port', port);
-const server = http.createServer(app);
-server.listen(port);
+
+// Only start server if this file is run directly (not imported by tests)
+if (require.main === module) {
+  const server = http.createServer(app);
+  server.listen(port, () => {
+    console.log(`✅ Server running on port ${port}`);
+  });
+}
+
 app.use(logger('dev'));
 module.exports = app;
